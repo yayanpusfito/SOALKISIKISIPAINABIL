@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Kuis Kerajaan Nanas - PAS 1 PAI Kelas 5</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-light: #FEF08A;
+      --gold-main: #FACC15;
+      --gold-dark: #CA8A04;
+      --tropis-light: #4ADE80;
+      --tropis-main: #16A34A;
+      --tropis-dark: #14532D;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #38BDF8 0%, #BAE6FD 48%, #FEF9C3 82%, #86EFAC 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animasi Kerajaan Nanas */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes swayCrown {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(-20px); }
+      50% { transform: translateX(25px); }
+      100% { transform: translateX(-20px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+      50% { box-shadow: 0 0 0 12px rgba(250, 204, 21, 0); }
+    }
+
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .animate-sway { animation: swayCrown 2.8s ease-in-out infinite; transform-origin: bottom center; }
+    .animate-cloud { animation: cloudDrift 10s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+    .animate-shake { animation: shakeWrong 0.45s ease-in-out; }
+    .pulse-gold { animation: pulseGold 2s infinite; }
+
+    /* Gaya Tombol Kerajaan 3D */
+    .btn-royal {
+      transition: all 0.15s ease;
+      box-shadow: 0 6px 0 #B45309, 0 10px 18px rgba(180, 83, 9, 0.25);
+    }
+    .btn-royal:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #B45309, 0 12px 22px rgba(180, 83, 9, 0.3);
+    }
+    .btn-royal:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #B45309;
+    }
+
+    .btn-green {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 #15803D, 0 8px 15px rgba(21, 128, 61, 0.2);
+    }
+    .btn-green:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #15803D, 0 10px 18px rgba(21, 128, 61, 0.25);
+    }
+    .btn-green:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #15803D;
+    }
+
+    .option-card {
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 0 #E2E8F0;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #F59E0B;
+      background-color: #FEFCE8;
+      box-shadow: 0 6px 0 #F59E0B;
+    }
+    .option-card:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #F59E0B;
+    }
+
+    /* Pola Kulit Nanas Halus */
+    .pineapple-pattern {
+      background-color: #FEF08A;
+      background-image: radial-gradient(#FACC15 15%, transparent 16%),
+                        radial-gradient(#F59E0B 15%, transparent 16%);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF9C3;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F59E0B;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D97706;
+    }
+  </style>
+</head>
+<body class="relative text-slate-800 flex flex-col justify-between">
+
+  <!-- Dekorasi Latar Belakang Kerajaan Nanas (SVG & Elemen Tropis) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- Matahari Ceria -->
+    <div class="absolute top-6 right-8 w-20 h-20 md:w-28 md:h-28 rounded-full bg-yellow-300 border-4 border-amber-400 shadow-lg flex items-center justify-center animate-float opacity-90">
+      <div class="w-14 h-14 md:w-20 md:h-20 rounded-full bg-yellow-200"></div>
+    </div>
+
+    <!-- Awan Kartun -->
+    <svg class="absolute top-12 left-6 w-32 md:w-44 text-white/90 animate-cloud" viewBox="0 0 200 80" fill="currentColor">
+      <path d="M45,65 H155 A25,25 0 0,0 155,15 A35,35 0 0,0 90,10 A30,30 0 0,0 45,35 A15,15 0 0,0 45,65 Z"/>
+    </svg>
+    <svg class="absolute top-28 right-1/4 w-28 md:w-36 text-white/80 animate-cloud" style="animation-delay: -4s;" viewBox="0 0 200 80" fill="currentColor">
+      <path d="M45,65 H155 A25,25 0 0,0 155,15 A35,35 0 0,0 90,10 A30,30 0 0,0 45,35 A15,15 0 0,0 45,65 Z"/>
+    </svg>
+
+    <!-- Bukit Hijau & Siluet Kastil Nanas di Cakrawala -->
+    <svg class="absolute bottom-0 left-0 w-full h-48 md:h-64 preserve-3d" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <!-- Bukit Belakang -->
+      <path fill="#4ADE80" d="M0,224L80,213.3C160,203,320,181,480,186.7C640,192,800,224,960,224C1120,224,1280,192,1360,176L1440,160L1440,320L0,320Z"></path>
+      <!-- Bukit Depan -->
+      <path fill="#22C55E" d="M0,256L120,245.3C240,235,480,213,720,218.7C960,224,1200,256,1320,272L1440,288L1440,320L0,320Z"></path>
+      <!-- Tanah Tropis -->
+      <path fill="#16A34A" d="M0,288L1440,272L1440,320L0,320Z"></path>
+    </svg>
+
+    <!-- Kastil Nanas Dekoratif Kiri Bawah -->
+    <svg class="hidden sm:block absolute bottom-8 left-4 w-36 md:w-48 h-auto opacity-95" viewBox="0 0 200 240">
+      <!-- Daun Mahkota Kastil -->
+      <path d="M100 10 L82 55 L118 55 Z" fill="#15803D"/>
+      <path d="M70 25 L68 62 L95 55 Z" fill="#16A34A"/>
+      <path d="M130 25 L132 62 L105 55 Z" fill="#16A34A"/>
+      <!-- Menara Utama Nanas -->
+      <rect x="65" y="55" width="70" height="120" rx="30" fill="#FACC15" stroke="#CA8A04" stroke-width="4"/>
+      <!-- Garis Silang Nanas -->
+      <path d="M72 75 L128 130 M72 105 L128 160 M128 75 L72 130 M128 105 L72 160" stroke="#EAB308" stroke-width="3"/>
+      <!-- Menara Samping -->
+      <rect x="35" y="105" width="35" height="75" rx="12" fill="#FDE047" stroke="#CA8A04" stroke-width="3"/>
+      <polygon points="32,105 52,75 73,105" fill="#16A34A"/>
+      <rect x="130" y="105" width="35" height="75" rx="12" fill="#FDE047" stroke="#CA8A04" stroke-width="3"/>
+      <polygon points="127,105 147,75 168,105" fill="#16A34A"/>
+      <!-- Gerbang Kastil -->
+      <path d="M85 175 V140 A15,15 0 0,1 115,140 V175 Z" fill="#78350F"/>
+    </svg>
+
+    <!-- Pohon Nanas / Palem Kanan Bawah -->
+    <svg class="hidden sm:block absolute bottom-8 right-6 w-32 md:w-40 h-auto opacity-95" viewBox="0 0 160 200">
+      <rect x="72" y="90" width="16" height="90" rx="6" fill="#92400E"/>
+      <path d="M80 95 C40 70, 20 95, 15 115 C40 105, 60 105, 80 95 Z" fill="#15803D"/>
+      <path d="M80 95 C120 70, 140 95, 145 115 C120 105, 100 105, 80 95 Z" fill="#15803D"/>
+      <path d="M80 90 C45 45, 25 55, 20 75 C45 75, 65 80, 80 90 Z" fill="#22C55E"/>
+      <path d="M80 90 C115 45, 135 55, 140 75 C115 75, 95 80, 80 90 Z" fill="#22C55E"/>
+      <!-- Buah Nanas Kecil -->
+      <ellipse cx="68" cy="105" rx="9" ry="12" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+      <ellipse cx="92" cy="105" rx="9" ry="12" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- Canvas Confetti -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Header Navigasi Atas -->
+  <header class="relative z-20 w-full max-w-5xl mx-auto px-4 pt-3 pb-1 flex items-center justify-between">
+    <div class="flex items-center gap-2 bg-white/90 backdrop-blur-sm px-3.5 py-2 rounded-2xl border-2 border-amber-400 shadow-md">
+      <span class="text-2xl animate-sway inline-block">🍍</span>
+      <div>
+        <span class="font-display font-bold text-amber-700 text-sm sm:text-base block leading-tight">Kerajaan Nanas</span>
+        <span class="text-[11px] font-bold text-emerald-700 block leading-tight">PAS 1 PAI • Kelas 5 SD</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- Tombol Panduan / Kisi-kisi -->
+      <button onclick="toggleInfoModal(true)" class="bg-white/90 hover:bg-amber-50 text-amber-800 font-bold text-xs sm:text-sm px-3 py-2 rounded-2xl border-2 border-amber-400 shadow-md flex items-center gap-1.5 transition">
+        <span>📜</span>
+        <span class="hidden sm:inline">Kisi-Kisi</span>
+      </button>
+
+      <!-- Tombol Mute / Unmute Audio -->
+      <button id="sound-btn" onclick="toggleSound()" title="Suara Efek Game" class="bg-white/90 hover:bg-amber-50 text-amber-800 font-bold p-2.5 rounded-2xl border-2 border-amber-400 shadow-md transition flex items-center justify-center">
+        <span id="sound-icon" class="text-lg leading-none">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama -->
+  <main class="relative z-10 flex-1 w-full max-w-4xl mx-auto px-4 py-3 flex flex-col justify-center">
+
+    <!-- ==================== 1. HALAMAN AWAL (START SCREEN) ==================== -->
+    <section id="start-screen" class="animate-pop bg-white/95 backdrop-blur-md rounded-3xl border-4 border-amber-400 shadow-2xl p-5 sm:p-8 text-center">
+      <!-- Maskot Raja Nanas -->
+      <div class="flex justify-center mb-3">
+        <div class="relative inline-block animate-float">
+          <svg class="w-28 h-32 sm:w-32 sm:h-36 drop-shadow-md" viewBox="0 0 160 190">
+            <!-- Mahkota Emas Raja -->
+            <polygon points="52,42 60,16 80,32 100,16 108,42" fill="#FACC15" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="60" cy="14" r="4" fill="#EF4444"/>
+            <circle cx="80" cy="14" r="4" fill="#3B82F6"/>
+            <circle cx="100" cy="14" r="4" fill="#10B981"/>
+            <!-- Daun Hijau Nanas -->
+            <path d="M80 36 L55 58 L105 58 Z" fill="#15803D"/>
+            <path d="M45 48 L52 68 L75 60 Z" fill="#22C55E"/>
+            <path d="M115 48 L108 68 L85 60 Z" fill="#22C55E"/>
+            <!-- Badan Buah Nanas -->
+            <ellipse cx="80" cy="112" rx="46" ry="56" fill="#FACC15" stroke="#D97706" stroke-width="4"/>
+            <!-- Tekstur Kulit Nanas -->
+            <path d="M52 80 L108 135 M45 105 L95 155 M68 65 L115 112 M108 80 L52 135 M115 105 L65 155 M92 65 L45 112" stroke="#EAB308" stroke-width="2.5" opacity="0.7"/>
+            <!-- Wajah Ceria Raja Nanas -->
+            <circle cx="64" cy="106" r="6" fill="#1E293B"/>
+            <circle cx="66" cy="104" r="2" fill="#FFFFFF"/>
+            <circle cx="96" cy="106" r="6" fill="#1E293B"/>
+            <circle cx="98" cy="104" r="2" fill="#FFFFFF"/>
+            <!-- Pipi Merah -->
+            <ellipse cx="53" cy="116" rx="6" ry="3.5" fill="#FB7185" opacity="0.7"/>
+            <ellipse cx="107" cy="116" rx="6" ry="3.5" fill="#FB7185" opacity="0.7"/>
+            <!-- Senyum Ramah -->
+            <path d="M68 120 Q80 134 92 120" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <span class="inline-block bg-emerald-100 text-emerald-800 border border-emerald-400 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full mb-2">
+        👑 Selamat Datang di Kerajaan Nanas!
+      </span>
+      <h1 class="font-display text-2xl sm:text-4xl font-bold text-amber-600 drop-shadow-sm mb-2">
+        Petualangan Kuis Kerajaan Nanas
+      </h1>
+      <p class="text-slate-600 font-semibold text-sm sm:text-base max-w-xl mx-auto mb-5">
+        Bantu Raja Nanas menjaga kedamaian kerajaan dengan menjawab soal latihan <strong class="text-emerald-700">PAS 1 PAI Kelas 5 SD (2026/2027)</strong>!
+      </p>
+
+      <!-- Form Nama & Kelas -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto mb-5 text-left">
+        <div class="sm:col-span-2">
+          <label for="player-name" class="block text-xs font-extrabold text-amber-800 uppercase tracking-wide mb-1 ml-1">Nama Ksatria (Siswa)</label>
+          <input id="player-name" type="text" maxlength="28" placeholder="Ketik namamu di sini..." class="w-full px-4 py-3 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-amber-50/60 font-bold text-slate-800 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="player-class" class="block text-xs font-extrabold text-emerald-800 uppercase tracking-wide mb-1 ml-1">Kelas</label>
+          <input id="player-class" type="text" maxlength="15" value="Kelas 5" placeholder="Misal: 5A" class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-300 focus:border-emerald-500 focus:outline-none bg-emerald-50/60 font-bold text-slate-800" />
+        </div>
+      </div>
+
+      <!-- Pilihan Mode Bermain -->
+      <div class="max-w-2xl mx-auto mb-6 text-left">
+        <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wide mb-2 text-center">Pilih Misi Petualanganmu:</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="mode-selector">
+          <button type="button" onclick="selectMode('all')" data-mode="all" class="mode-btn active-mode p-3 rounded-2xl border-2 border-amber-500 bg-amber-100/90 text-left transition flex items-start gap-2.5 shadow-sm">
+            <span class="text-2xl">🏰</span>
+            <div>
+              <div class="font-display font-bold text-amber-900 text-sm">Misi Lengkap (60 Soal)</div>
+              <div class="text-xs font-semibold text-amber-700">Semua Bab 3, 4 & 5</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectMode('bab3')" data-mode="bab3" class="mode-btn p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-emerald-50 text-left transition flex items-start gap-2.5">
+            <span class="text-2xl">🤝</span>
+            <div>
+              <div class="font-display font-bold text-slate-800 text-sm">Bab 3 (20 Soal)</div>
+              <div class="text-xs font-semibold text-slate-500">Saling Menghargai & Khalifah</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectMode('bab4')" data-mode="bab4" class="mode-btn p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-emerald-50 text-left transition flex items-start gap-2.5">
+            <span class="text-2xl">🎁</span>
+            <div>
+              <div class="font-display font-bold text-slate-800 text-sm">Bab 4 (20 Soal)</div>
+              <div class="text-xs font-semibold text-slate-500">Zakat, Infak, Sedekah, Hadiah</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectMode('bab5')" data-mode="bab5" class="mode-btn p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-emerald-50 text-left transition flex items-start gap-2.5">
+            <span class="text-2xl">🕌</span>
+            <div>
+              <div class="font-display font-bold text-slate-800 text-sm">Bab 5 (20 Soal)</div>
+              <div class="text-xs font-semibold text-slate-500">Fathu Makkah & Haji Wada'</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectMode('quick')" data-mode="quick" class="mode-btn sm:col-span-2 lg:col-span-2 p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-left transition flex items-start gap-2.5">
+            <span class="text-2xl">⚡</span>
+            <div>
+              <div class="font-display font-bold text-slate-800 text-sm">Latihan Cepat Acak (20 Soal)</div>
+              <div class="text-xs font-semibold text-slate-500">Campuran acak dari seluruh bab kisi-kisi PAS 1</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Peringatan Validasi Nama -->
+      <div id="name-warning" class="hidden mb-3 text-sm font-bold text-rose-600 bg-rose-50 border border-rose-300 rounded-xl py-2 px-4 max-w-md mx-auto">
+        ⚠️ Ayo isi namamu dulu sebelum masuk ke Istana Nanas!
+      </div>
+
+      <!-- Tombol Mulai -->
+      <button onclick="startGame()" class="btn-royal pulse-gold bg-gradient-to-b from-amber-400 to-amber-500 text-amber-950 font-display font-bold text-lg sm:text-xl px-8 py-3.5 rounded-2xl border-2 border-amber-300 inline-flex items-center gap-2.5 cursor-pointer">
+        <span>🍍</span>
+        <span>Mulai Petualangan!</span>
+        <span>🚀</span>
+      </button>
+    </section>
+
+
+    <!-- ==================== 2. HALAMAN GAMEPLAY KUIS ==================== -->
+    <section id="quiz-screen" class="hidden space-y-3">
+      <!-- Bar Status Atas (Pemain, Koin, Streak, Peta Perjalanan) -->
+      <div class="bg-white/95 backdrop-blur-md rounded-3xl border-3 border-amber-400 shadow-lg p-3.5 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <!-- Info Pemain -->
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-2xl bg-amber-100 border-2 border-amber-400 flex items-center justify-center text-xl">
+              🛡️
+            </div>
+            <div>
+              <div id="hud-player-name" class="font-display font-bold text-slate-800 text-sm sm:text-base leading-tight">Ksatria Nanas</div>
+              <div id="hud-bab-badge" class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">
+                Bab 3: Saling Menghargai
+              </div>
+            </div>
+          </div>
+
+          <!-- Koin Nanas & Streak -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div id="streak-badge" class="hidden items-center gap-1 bg-orange-100 border-2 border-orange-400 text-orange-700 px-2.5 py-1 rounded-xl font-display font-bold text-xs sm:text-sm">
+              <span>🔥</span>
+              <span id="streak-count">2x</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-400 px-3 py-1.5 rounded-2xl shadow-inner">
+              <span class="text-lg">🪙</span>
+              <div>
+                <span class="text-[10px] font-bold text-amber-800 block leading-none">Koin Nanas</span>
+                <span id="hud-coins" class="font-display font-bold text-amber-900 text-sm sm:text-base leading-tight">0</span>
+              </div>
+            </div>
+
+            <!-- Tombol Peta Soal -->
+            <button onclick="toggleNavGrid()" class="bg-sky-100 hover:bg-sky-200 border-2 border-sky-400 text-sky-900 font-bold text-xs sm:text-sm px-3 py-2 rounded-2xl transition flex items-center gap-1">
+              <span>🗺️</span>
+              <span id="hud-progress-text">1/60</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Peta Perjalanan Menuju Istana Raja Nanas -->
+        <div class="relative pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1 px-1">
+            <span>🌴 Gerbang Desa</span>
+            <span id="progress-percent" class="text-amber-700 font-extrabold">Perjalanan: 2%</span>
+            <span>🏰 Istana Nanas</span>
+          </div>
+          <div class="w-full h-4 bg-amber-100 rounded-full border-2 border-amber-300 overflow-hidden relative">
+            <div id="journey-bar" class="h-full bg-gradient-to-r from-emerald-400 via-yellow-400 to-amber-500 rounded-full transition-all duration-500" style="width: 2%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Navigasi Cepat Nomor Soal (Collapsible) -->
+      <div id="nav-grid-panel" class="hidden bg-white/95 backdrop-blur-md rounded-3xl border-3 border-sky-400 shadow-xl p-4 animate-pop">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="font-display font-bold text-sky-900 text-sm sm:text-base">🗺️ Peta Nomor Soal</h3>
+          <div class="flex items-center gap-2 text-[11px] font-bold">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Salah</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Aktif</span>
+            <button onclick="toggleNavGrid()" class="ml-2 text-slate-500 hover:text-slate-800 font-extrabold">✕</button>
+          </div>
+        </div>
+        <div id="question-grid-buttons" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5 max-h-44 overflow-y-auto p-1">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+
+      <!-- Kartu Soal Utama -->
+      <div id="question-card" class="bg-white/95 backdrop-blur-md rounded-3xl border-4 border-amber-400 shadow-2xl p-5 sm:p-7 animate-pop">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="q-number-pill" class="bg-amber-400 text-amber-950 font-display font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full shadow-sm">
+            Soal #1
+          </span>
+          <span id="q-topic-pill" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+            Indahnya Saling Menghargai
+          </span>
+        </div>
+
+        <!-- Teks Pertanyaan -->
+        <h2 id="question-text" class="font-display text-lg sm:text-2xl font-semibold text-slate-800 leading-snug mb-5">
+          Memuat pertanyaan...
+        </h2>
+
+        <!-- Pilihan Jawaban A, B, C, D -->
+        <div id="options-container" class="grid grid-cols-1 gap-3">
+          <!-- Diisi via JS -->
+        </div>
+
+        <!-- Kotak Pembahasan Penjaga Kerajaan Nanas -->
+        <div id="feedback-box" class="hidden mt-5 rounded-2xl p-4 border-2 transition-all">
+          <div class="flex items-start gap-3">
+            <div id="feedback-avatar" class="text-3xl sm:text-4xl shrink-0">🍍</div>
+            <div class="flex-1">
+              <div id="feedback-title" class="font-display font-bold text-base sm:text-lg mb-1">
+                Hebat Sekali!
+              </div>
+              <p id="feedback-explanation" class="text-sm sm:text-base font-semibold text-slate-700 leading-relaxed">
+                Penjelasan soal muncul di sini.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Navigasi Bawah Soal -->
+        <div class="mt-6 flex items-center justify-between gap-3 pt-3 border-t-2 border-amber-100">
+          <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-2xl border-2 border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+            ⬅️ Sebelumnya
+          </button>
+
+          <button id="next-btn" onclick="nextQuestion()" class="hidden btn-green bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold text-sm sm:text-base px-6 py-2.5 rounded-2xl border-2 border-emerald-300 items-center gap-2 cursor-pointer">
+            <span id="next-btn-text">Soal Berikutnya</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== 3. HALAMAN HASIL / SERTIFIKAT ==================== -->
+    <section id="result-screen" class="hidden animate-pop bg-white/95 backdrop-blur-md rounded-3xl border-4 border-amber-400 shadow-2xl p-5 sm:p-8 text-center">
+      <!-- Piagam / Sertifikat Kerajaan Nanas -->
+      <div class="pineapple-pattern rounded-3xl border-4 border-amber-500 p-5 sm:p-7 shadow-inner relative overflow-hidden mb-6">
+        <div class="bg-white/95 rounded-2xl p-5 sm:p-6 border-2 border-amber-300 shadow-md">
+          <div class="text-4xl sm:text-5xl mb-2 animate-sway inline-block">👑🍍👑</div>
+          <div class="text-xs font-extrabold uppercase tracking-widest text-amber-700 mb-1">
+            Piagam Penghargaan Resmi Kerajaan Nanas
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-emerald-700 mb-2">
+            Sertifikat Pahlawan Ilmu
+          </h2>
+          <p class="text-xs sm:text-sm font-semibold text-slate-500 mb-3">
+            Diberikan dengan bangga kepada:
+          </p>
+
+          <div class="inline-block bg-amber-50 border-2 border-dashed border-amber-400 rounded-2xl px-6 py-2.5 mb-3">
+            <div id="cert-name" class="font-display text-xl sm:text-3xl font-bold text-slate-800">Nama Siswa</div>
+            <div id="cert-class" class="text-xs sm:text-sm font-bold text-emerald-700">Kelas 5</div>
+          </div>
+
+          <div class="mb-4">
+            <span class="text-xs font-bold text-slate-500 block">Gelar Kehormatan Kerajaan:</span>
+            <span id="cert-title" class="inline-block mt-1 bg-gradient-to-r from-amber-400 to-yellow-300 text-amber-950 font-display font-bold text-base sm:text-lg px-4 py-1 rounded-full border border-amber-500 shadow-sm">
+              🏆 Ksatria Agung Kerajaan Nanas
+            </span>
+          </div>
+
+          <!-- Statistik Nilai Utama -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl mx-auto mb-5">
+            <div class="bg-amber-100/80 border-2 border-amber-300 rounded-2xl p-3">
+              <div class="text-xs font-bold text-amber-800">Nilai Akhir</div>
+              <div id="res-score" class="font-display text-2xl sm:text-3xl font-bold text-amber-600">100</div>
+            </div>
+            <div class="bg-yellow-100/80 border-2 border-yellow-300 rounded-2xl p-3">
+              <div class="text-xs font-bold text-yellow-800">Koin Nanas</div>
+              <div id="res-coins" class="font-display text-2xl sm:text-3xl font-bold text-yellow-700">6000</div>
+            </div>
+            <div class="bg-emerald-100/80 border-2 border-emerald-300 rounded-2xl p-3">
+              <div class="text-xs font-bold text-emerald-800">Benar</div>
+              <div id="res-correct" class="font-display text-2xl sm:text-3xl font-bold text-emerald-600">60</div>
+            </div>
+            <div class="bg-rose-100/80 border-2 border-rose-300 rounded-2xl p-3">
+              <div class="text-xs font-bold text-rose-800">Salah</div>
+              <div id="res-wrong" class="font-display text-2xl sm:text-3xl font-bold text-rose-600">0</div>
+            </div>
+          </div>
+
+          <!-- Rincian Nilai Per Bab -->
+          <div class="text-left max-w-2xl mx-auto bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <h3 class="font-display font-bold text-slate-700 text-sm mb-2.5 flex items-center gap-1.5">
+              <span>📊</span> Rincian Penguasaan Materi per Bab:
+            </h3>
+            <div id="bab-breakdown" class="space-y-2.5 text-xs sm:text-sm">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Akhir -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="reviewQuiz()" class="bg-sky-100 hover:bg-sky-200 text-sky-900 border-2 border-sky-400 font-display font-bold text-sm sm:text-base px-5 py-3 rounded-2xl transition flex items-center gap-2 cursor-pointer">
+          <span>🔍</span>
+          <span>Review Pembahasan</span>
+        </button>
+
+        <button onclick="resetToHome()" class="btn-royal bg-gradient-to-b from-amber-400 to-amber-500 text-amber-950 font-display font-bold text-sm sm:text-base px-6 py-3 rounded-2xl border-2 border-amber-300 flex items-center gap-2 cursor-pointer">
+          <span>🔄</span>
+          <span>Main Lagi</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 text-center py-2 px-4 text-xs font-bold text-emerald-950/80">
+    Petualangan Kuis Kerajaan Nanas • Materi PAS 1 PAI Kelas 5 SD (2026/2027)
+  </footer>
+
+  <!-- Modal Kisi-Kisi Materi -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-4 border-amber-400 max-w-lg w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between border-b-2 border-amber-100 pb-3 mb-4">
+        <h3 class="font-display text-xl font-bold text-amber-700 flex items-center gap-2">
+          <span>📜</span> Kisi-Kisi PAS 1 PAI Kelas 5
+        </h3>
+        <button onclick="toggleInfoModal(false)" class="w-8 h-8 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold">✕</button>
+      </div>
+      <div class="space-y-4 text-sm text-slate-700">
+        <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
+          <h4 class="font-display font-bold text-emerald-800 mb-1">Bab 3: Saling Menghargai dan Menghormati (Soal 1–20)</h4>
+          <ul class="list-disc list-inside space-y-1 text-xs font-semibold text-slate-600">
+            <li>Indahnya Saling Menghargai (pengertian, contoh sikap, manfaat hidup rukun, perilaku tidak menghargai).</li>
+            <li>Manusia sebagai Khalifah (pengertian khalifah, tugas di bumi, menjaga lingkungan, tanggung jawab).</li>
+          </ul>
+        </div>
+        <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200">
+          <h4 class="font-display font-bold text-amber-800 mb-1">Bab 4: Zakat, Infak, Sedekah, dan Hadiah (Soal 21–40)</h4>
+          <ul class="list-disc list-inside space-y-1 text-xs font-semibold text-slate-600">
+            <li>Zakat (pengertian, zakat fitrah & zakat mal, 8 golongan asnaf penerima zakat).</li>
+            <li>Infak & Sedekah (pengertian, contoh harta & non-harta seperti senyum & menyingkirkan duri).</li>
+            <li>Hadiah & Hikmah Berbagi (perbedaan hadiah & sedekah, menumbuhkan peduli & ikhlas).</li>
+          </ul>
+        </div>
+        <div class="bg-sky-50 p-3.5 rounded-2xl border border-sky-200">
+          <h4 class="font-display font-bold text-sky-800 mb-1">Bab 5: Fathu Makkah dan Haji Wada' (Soal 41–60)</h4>
+          <ul class="list-disc list-inside space-y-1 text-xs font-semibold text-slate-600">
+            <li>Kisah Fathu Makkah (latar belakang perjanjian Hudaibiyah, penaklukan damai, sikap pemaaf Nabi).</li>
+            <li>Peristiwa Haji Wada' (haji terakhir, isi khutbah Arafah, persaudaraan, amanah, akhlak mulia).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <button onclick="toggleInfoModal(false)" class="btn-royal bg-amber-400 text-amber-950 font-display font-bold px-6 py-2.5 rounded-2xl text-sm">
+          Siap Belajar! 🍍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK 60 SOAL PAS 1 PAI KELAS 5 SD (2026/2027)
+    // =========================================================================
+    const ALL_QUESTIONS = [
+      // ==================== BAB 3: SALING MENGHARGAI & KHALIFAH (1-20) ====================
+      {
+        id: 1,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Indahnya Saling Menghargai",
+        q: "Sikap menghormati, mengakui, dan memperlakukan orang lain dengan baik tanpa membeda-bedakan disebut ....",
+        options: [
+          "Saling menghargai",
+          "Saling bersaing",
+          "Tinggi hati",
+          "Acuh tak acuh"
+        ],
+        answer: 0,
+        explanation: "Saling menghargai berarti menghormati keberadaan, pendapat, dan perbedaan orang lain dengan penuh kasih sayang."
+      },
+      {
+        id: 2,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Indahnya Saling Menghargai",
+        q: "Allah Swt. menciptakan manusia bersuku-suku dan berbangsa-bangsa dengan tujuan agar manusia saling ....",
+        options: [
+          "Berlomba mengumpulkan harta",
+          "Mengenal dan menghargai",
+          "Menyombongkan sukunya",
+          "Hidup sendiri-sendiri"
+        ],
+        answer: 1,
+        explanation: "Dalam Q.S. Al-Hujurat ayat 13 dijelaskan bahwa Allah menciptakan manusia berbangsa-bangsa dan bersuku-suku agar saling mengenal (lita'arafu)."
+      },
+      {
+        id: 3,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Contoh Sikap Menghargai",
+        q: "Saat teman sedang menyampaikan pendapat dalam diskusi kelompok di kelas, sikap kita sebaiknya ....",
+        options: [
+          "Memotong pembicaraannya dengan keras",
+          "Mengobrol sendiri dengan teman sebangku",
+          "Mendengarkan dengan tenang sampai selesai",
+          "Menertawakan pendapatnya jika berbeda"
+        ],
+        answer: 2,
+        explanation: "Mendengarkan teman yang sedang berbicara hingga selesai adalah wujud nyata sikap menghargai pendapat orang lain."
+      },
+      {
+        id: 4,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Contoh Sikap Menghargai",
+        q: "Raka beragama Islam dan Made beragama Hindu. Ketika Made sedang merayakan hari raya Nyepi, sikap Raka yang tepat adalah ....",
+        options: [
+          "Menyalakan petasan di depan rumah Made",
+          "Menjaga ketenangan dan menghormati ibadahnya",
+          "Mengajak Made bermain bola di lapangan",
+          "Mengejek tradisi ibadah Made"
+        ],
+        answer: 1,
+        explanation: "Menjaga ketenangan saat pemeluk agama lain beribadah merupakan contoh toleransi dan saling menghargai antarumat beragama."
+      },
+      {
+        id: 5,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Manfaat Hidup Rukun",
+        q: "Berikut ini yang merupakan manfaat dari membiasakan sikap saling menghargai dan hidup rukun adalah ....",
+        options: [
+          "Menimbulkan permusuhan di sekolah",
+          "Suasana lingkungan menjadi damai dan tenteram",
+          "Membuat teman menjadi takut kepada kita",
+          "Menambah beban pekerjaan sehari-hari"
+        ],
+        answer: 1,
+        explanation: "Hidup rukun dan saling menghargai menciptakan suasana hati yang damai, aman, tenteram, dan mempererat persaudaraan."
+      },
+      {
+        id: 6,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Perilaku Tidak Menghargai",
+        q: "Membeda-bedakan teman berdasarkan warna kulit, kekayaan, atau asal daerah disebut sikap ....",
+        options: [
+          "Toleransi",
+          "Empati",
+          "Diskriminasi",
+          "Tawaduk"
+        ],
+        answer: 2,
+        explanation: "Diskriminasi adalah perlakuan tidak adil atau membeda-bedakan sesama manusia yang bertentangan dengan ajaran Islam."
+      },
+      {
+        id: 7,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Perilaku Tidak Menghargai",
+        q: "Perilaku berikut yang termasuk sikap TIDAK menghargai sesama di sekolah adalah ....",
+        options: [
+          "Menjenguk teman yang sedang sakit",
+          "Memberi julukan buruk kepada teman",
+          "Membantu teman yang kesulitan belajar",
+          "Berbagi bekal makanan dengan teman"
+        ],
+        answer: 1,
+        explanation: "Memberi julukan buruk atau mengejek teman dapat menyakiti hati dan dilarang keras dalam agama Islam."
+      },
+      {
+        id: 8,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Contoh Sikap Menghargai",
+        q: "Menghargai hasil karya gambar teman yang sederhana meskipun menurut kita kurang bagus dapat dilakukan dengan cara ....",
+        options: [
+          "Merobek kertas gambarnya",
+          "Mencoret-coret bagian yang salah",
+          "Memberikan pujian dan semangat",
+          "Membandingkannya dengan gambar milik kita"
+        ],
+        answer: 2,
+        explanation: "Memberikan apresiasi, pujian, dan semangat membuat teman merasa dihargai dan percaya diri untuk terus belajar."
+      },
+      {
+        id: 9,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Manfaat Hidup Rukun",
+        q: "Apabila seluruh warga di lingkungan tempat tinggal hidup saling menghormati, maka pekerjaan berat seperti kerja bakti akan terasa ....",
+        options: [
+          "Lebih ringan dan cepat selesai",
+          "Semakin lama dan melelahkan",
+          "Membosankan dan sia-sia",
+          "Hanya dikerjakan ketua RT"
+        ],
+        answer: 0,
+        explanation: "Kerukunan menumbuhkan semangat gotong royong sehingga pekerjaan berat menjadi ringan dan cepat selesai."
+      },
+      {
+        id: 10,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Indahnya Saling Menghargai",
+        q: "Dalam Islam, kemuliaan seseorang di hadapan Allah Swt. tidak dilihat dari rupa atau hartanya, melainkan dari ....",
+        options: [
+          "Ketakwaannya",
+          "Jabatan orang tuanya",
+          "Banyaknya mainannya",
+          "Kekuatan fisiknya"
+        ],
+        answer: 0,
+        explanation: "Sesungguhnya orang yang paling mulia di sisi Allah adalah orang yang paling bertakwa (Q.S. Al-Hujurat: 13)."
+      },
+      {
+        id: 11,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Manusia sebagai Khalifah",
+        q: "Secara bahasa, kata 'khalifah' memiliki arti ....",
+        options: [
+          "Penguasa yang bebas berbuat apa saja",
+          "Pemimpin, pengganti, atau wakil",
+          "Penjelajah luar angkasa",
+          "Pedagang yang kaya raya"
+        ],
+        answer: 1,
+        explanation: "Khalifah berarti wakil atau pemimpin yang diberi amanah oleh Allah Swt. untuk mengelola dan memakmurkan bumi."
+      },
+      {
+        id: 12,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Manusia sebagai Khalifah",
+        q: "Alasan utama Allah Swt. memilih manusia sebagai khalifah di muka bumi dibandingkan makhluk lain adalah karena manusia dianugerahi ....",
+        options: [
+          "Tubuh yang paling besar",
+          "Akal pikiran dan hati nurani",
+          "Sayap untuk terbang tinggi",
+          "Umur yang abadi selamanya"
+        ],
+        answer: 1,
+        explanation: "Dengan akal pikiran dan hati nurani, manusia mampu membedakan mana yang baik dan buruk serta mengelola alam dengan bijaksana."
+      },
+      {
+        id: 13,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Tugas Khalifah di Bumi",
+        q: "Berikut ini yang merupakan tugas utama manusia sebagai khalifah di bumi adalah ....",
+        options: [
+          "Menebang semua hutan untuk gedung",
+          "Memakmurkan dan menjaga kelestarian bumi",
+          "Membuang limbah ke sungai",
+          "Menggunakan air secara berlebihan"
+        ],
+        answer: 1,
+        explanation: "Sebagai khalifah, manusia bertugas menjaga, merawat, dan memakmurkan bumi agar tetap lestari."
+      },
+      {
+        id: 14,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Contoh Menjaga Lingkungan",
+        q: "Contoh perilaku seorang siswa kelas 5 yang mencerminkan tugas khalifah dalam menjaga lingkungan sekolah adalah ....",
+        options: [
+          "Membuang bungkus jajanan di laci meja",
+          "Membiarkan keran air kamar mandi terbuka",
+          "Memilah sampah organik dan anorganik",
+          "Menginjak tanaman hias di taman sekolah"
+        ],
+        answer: 2,
+        explanation: "Memilah sampah dan membuangnya pada tempatnya menjaga kebersihan dan kelestarian lingkungan sekolah."
+      },
+      {
+        id: 15,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Contoh Menjaga Lingkungan",
+        q: "Menanam pohon di halaman rumah atau mengikuti kegiatan penghijauan bermanfaat untuk ....",
+        options: [
+          "Membuat udara menjadi sejuk dan bersih",
+          "Membuat halaman terlihat kotor",
+          "Menghabiskan persediaan air tanah",
+          "Mendatangkan banjir bandang"
+        ],
+        answer: 0,
+        explanation: "Pohon menghasilkan oksigen yang membuat udara bersih, sejuk, serta mencegah banjir dan tanah longsor."
+      },
+      {
+        id: 16,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Sikap Bertanggung Jawab",
+        q: "Ketika melihat lampu ruang kelas masih menyala pada siang hari yang terang, sikap bertanggung jawab kita adalah ....",
+        options: [
+          "Membiarkannya karena bukan kita yang menyalakan",
+          "Segera mematikannya untuk menghemat energi",
+          "Menyalakan kipas angin juga",
+          "Pura-pura tidak melihatnya"
+        ],
+        answer: 1,
+        explanation: "Menghemat energi listrik adalah wujud tanggung jawab manusia sebagai khalifah dalam menjaga sumber daya alam."
+      },
+      {
+        id: 17,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Tugas Khalifah di Bumi",
+        q: "Allah Swt. melarang manusia berbuat kerusakan di muka bumi, misalnya dengan cara ....",
+        options: [
+          "Menangkap ikan menggunakan bom atau racun",
+          "Membersihkan selokan bersama warga",
+          "Merawat hewan peliharaan dengan baik",
+          "Menyiram tanaman setiap pagi"
+        ],
+        answer: 0,
+        explanation: "Menangkap ikan dengan bom atau racun merusak ekosistem laut dan membunuh ikan-ikan kecil."
+      },
+      {
+        id: 18,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Sikap Bertanggung Jawab",
+        q: "Sebagai khalifah di lingkungan keluarga, sikap bertanggung jawab seorang anak ditunjukkan dengan cara ....",
+        options: [
+          "Menunda-nunda waktu salat",
+          "Merapikan tempat tidur dan membantu orang tua",
+          "Menonton televisi hingga larut malam",
+          "Meminta dibelikan mainan setiap hari"
+        ],
+        answer: 1,
+        explanation: "Tanggung jawab dimulai dari diri sendiri dan keluarga, seperti merapikan kamar dan meringankan tugas orang tua."
+      },
+      {
+        id: 19,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Contoh Menjaga Lingkungan",
+        q: "Dampak buruk yang terjadi apabila manusia lalai menjaga kelestarian alam dan membuang sampah ke sungai adalah ....",
+        options: [
+          "Air sungai menjadi jernih",
+          "Terjadinya bencana banjir saat hujan deras",
+          "Ikan-ikan berkembang biak dengan cepat",
+          "Lingkungan menjadi sehat dan asri"
+        ],
+        answer: 1,
+        explanation: "Sampah yang menumpuk menyumbat aliran sungai sehingga menyebabkan luapan air dan banjir."
+      },
+      {
+        id: 20,
+        bab: 3,
+        babLabel: "Bab 3: Saling Menghargai",
+        topic: "Sikap Bertanggung Jawab",
+        q: "Semua perbuatan manusia sebagai khalifah di bumi kelak akan dimintai pertanggungjawaban oleh ....",
+        options: [
+          "Ketua kelas",
+          "Kepala desa",
+          "Allah Swt.",
+          "Tetangga rumah"
+        ],
+        answer: 2,
+        explanation: "Setiap manusia adalah pemimpin dan akan dimintai pertanggungjawaban oleh Allah Swt. atas amanah yang diberikan kepadanya."
+      },
+
+      // ==================== BAB 4: ZAKAT, INFAK, SEDEKAH, HADIAH (21-40) ====================
+      {
+        id: 21,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Pengertian Zakat",
+        q: "Harta tertentu yang wajib dikeluarkan oleh umat Islam dan diberikan kepada golongan yang berhak menerimanya disebut ....",
+        options: [
+          "Zakat",
+          "Hadiah",
+          "Warisan",
+          "Pinjaman"
+        ],
+        answer: 0,
+        explanation: "Zakat merupakan rukun Islam ketiga yang hukumnya wajib bagi umat Islam yang telah memenuhi syarat."
+      },
+      {
+        id: 22,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Zakat Fitrah dan Zakat Mal",
+        q: "Zakat yang wajib dikeluarkan setiap jiwa umat Islam pada bulan Ramadan sebelum salat Idulfitri disebut ....",
+        options: [
+          "Zakat mal",
+          "Zakat fitrah",
+          "Zakat pertanian",
+          "Zakat emas"
+        ],
+        answer: 1,
+        explanation: "Zakat fitrah bertujuan menyucikan jiwa setelah berpuasa Ramadan dan dibayarkan berupa makanan pokok (beras)."
+      },
+      {
+        id: 23,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Zakat Fitrah dan Zakat Mal",
+        q: "Ukuran zakat fitrah yang wajib dikeluarkan oleh setiap jiwa umat Islam di Indonesia umumnya berupa beras seberat ....",
+        options: [
+          "1,0 kg",
+          "2,5 kg atau 3,5 liter",
+          "5,0 kg",
+          "10 kg"
+        ],
+        answer: 1,
+        explanation: "Kadar zakat fitrah adalah 1 sha' makanan pokok, yang setara dengan 2,5 kg atau 3,5 liter beras."
+      },
+      {
+        id: 24,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Zakat Fitrah dan Zakat Mal",
+        q: "Zakat untuk menyucikan harta kekayaan yang dimiliki apabila telah mencapai nisab dan haul disebut ....",
+        options: [
+          "Zakat fitrah",
+          "Zakat mal",
+          "Infak",
+          "Hadiah"
+        ],
+        answer: 1,
+        explanation: "Zakat mal (zakat harta) dikeluarkan atas harta seperti emas, perak, hasil perniagaan, pertanian, atau peternakan yang cukup nisab dan haul."
+      },
+      {
+        id: 25,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Golongan Penerima Zakat (8 Asnaf)",
+        q: "Orang yang amat sengsara hidupnya, tidak mempunyai harta dan tenaga untuk memenuhi kebutuhan pokoknya disebut ....",
+        options: [
+          "Amil",
+          "Fakir",
+          "Mualaf",
+          "Gharimin"
+        ],
+        answer: 1,
+        explanation: "Fakir adalah golongan pertama dalam 8 asnaf yang tidak memiliki harta maupun penghasilan yang layak."
+      },
+      {
+        id: 26,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Golongan Penerima Zakat (8 Asnaf)",
+        q: "Panitia atau petugas yang diberi tugas mengumpulkan dan membagikan zakat kepada yang berhak disebut ....",
+        options: [
+          "Amil",
+          "Ibnu sabil",
+          "Riqab",
+          "Miskin"
+        ],
+        answer: 0,
+        explanation: "Amil zakat adalah orang-orang yang bertugas mengelola, mencatat, mengumpulkan, dan menyalurkan dana zakat."
+      },
+      {
+        id: 27,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Golongan Penerima Zakat (8 Asnaf)",
+        q: "Orang yang baru masuk agama Islam dan masih lemah imannya sehingga perlu dikuatkan hatinya disebut ....",
+        options: [
+          "Fisabilillah",
+          "Gharimin",
+          "Mualaf",
+          "Ibnu sabil"
+        ],
+        answer: 2,
+        explanation: "Mualaf termasuk dalam 8 golongan penerima zakat agar keimanannya terhadap Islam semakin mantap."
+      },
+      {
+        id: 28,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Golongan Penerima Zakat (8 Asnaf)",
+        q: "Dalam daftar 8 asnaf penerima zakat, sebutan bagi musafir atau orang yang sedang dalam perjalanan jauh untuk kebaikan dan kehabisan bekal adalah ....",
+        options: [
+          "Ibnu sabil",
+          "Riqab",
+          "Fakir",
+          "Amil"
+        ],
+        answer: 0,
+        explanation: "Ibnu sabil adalah musafir dalam perjalanan yang bukan untuk maksiat dan kehabisan biaya perjalanan."
+      },
+      {
+        id: 29,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Golongan Penerima Zakat (8 Asnaf)",
+        q: "Orang yang memiliki banyak utang untuk keperluan kebaikan dan tidak sanggup membayarnya disebut ....",
+        options: [
+          "Mualaf",
+          "Gharimin",
+          "Fisabilillah",
+          "Amil"
+        ],
+        answer: 1,
+        explanation: "Gharimin adalah salah satu dari 8 asnaf yang berhak menerima zakat untuk melunasi utangnya."
+      },
+      {
+        id: 30,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Pengertian dan Contoh Infak",
+        q: "Mengeluarkan sebagian harta benda atau penghasilan untuk kepentingan di jalan Allah Swt. tanpa batasan jumlah tertentu disebut ....",
+        options: [
+          "Infak",
+          "Zakat fitrah",
+          "Denda",
+          "Pajak"
+        ],
+        answer: 0,
+        explanation: "Infak berasal dari kata 'anfaqa' yang berarti membelanjakan atau mengeluarkan harta di jalan kebaikan."
+      },
+      {
+        id: 31,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Pengertian dan Contoh Infak",
+        q: "Contoh pelaksanaan infak yang dapat dilakukan siswa kelas 5 di sekolah adalah ....",
+        options: [
+          "Memasukkan uang ke kotak amal masjid sekolah pada hari Jumat",
+          "Meminjamkan pensil kepada teman sebangku",
+          "Tersenyum ramah kepada ibu guru",
+          "Membantu teman menyapu lantai kelas"
+        ],
+        answer: 0,
+        explanation: "Infak selalu berkaitan dengan pengeluaran harta atau uang untuk kebaikan, seperti mengisi kotak amal masjid."
+      },
+      {
+        id: 32,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Pengertian dan Contoh Sedekah",
+        q: "Pemberian sesuatu kepada orang lain secara ikhlas semata-mata mengharap rida Allah Swt., baik berupa harta maupun non-harta, disebut ....",
+        options: [
+          "Sedekah",
+          "Jual beli",
+          "Upah kerja",
+          "Zakat mal"
+        ],
+        answer: 0,
+        explanation: "Sedekah memiliki cakupan lebih luas daripada infak karena bisa berupa benda maupun perbuatan baik (non-harta)."
+      },
+      {
+        id: 33,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Pengertian dan Contoh Sedekah",
+        q: "Menurut sabda Rasulullah saw., perbuatan sederhana berikut yang bernilai sedekah tanpa menggunakan uang adalah ....",
+        options: [
+          "Tersenyum ramah kepada saudara",
+          "Tidur sepanjang hari di rumah",
+          "Membeli jajanan mahal",
+          "Menyimpan mainan di lemari"
+        ],
+        answer: 0,
+        explanation: "Rasulullah saw. bersabda: 'Senyummu di hadapan saudaramu adalah sedekah bagimu.' (H.R. Tirmidzi)."
+      },
+      {
+        id: 34,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Pengertian dan Contoh Sedekah",
+        q: "Perhatikan contoh berikut: (1) Menyingkirkan batu dari tengah jalan, (2) Memberi makan anak yatim, (3) Mengajarkan ilmu yang bermanfaat. Yang termasuk sedekah non-harta adalah nomor ....",
+        options: [
+          "(1) dan (2)",
+          "(1) dan (3)",
+          "(2) saja",
+          "Semua benar"
+        ],
+        answer: 1,
+        explanation: "Menyingkirkan gangguan di jalan dan mengajarkan ilmu adalah sedekah non-harta, sedangkan memberi makan adalah sedekah harta."
+      },
+      {
+        id: 35,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Pengertian dan Perbedaan Hadiah",
+        q: "Pemberian sesuatu kepada seseorang dengan tujuan memuliakan, mengasihi, atau memberikan penghargaan atas prestasinya disebut ....",
+        options: [
+          "Hadiah",
+          "Zakat",
+          "Utang",
+          "Sedekah wajib"
+        ],
+        answer: 0,
+        explanation: "Hadiah diberikan sebagai tanda kasih sayang, persahabatan, atau apresiasi atas prestasi seseorang."
+      },
+      {
+        id: 36,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Pengertian dan Perbedaan Hadiah",
+        q: "Perbedaan mendasar antara sedekah dan hadiah terletak pada ....",
+        options: [
+          "Sedekah wajib dibayar dengan beras, hadiah dengan uang",
+          "Sedekah ditujukan membantu yang membutuhkan karena Allah, sedangkan hadiah sebagai tanda kasih sayang atau penghargaan",
+          "Hadiah hanya diberikan kepada fakir miskin",
+          "Sedekah hanya boleh diberikan saat ulang tahun"
+        ],
+        answer: 1,
+        explanation: "Sedekah diberikan untuk membantu sesama karena mengharap rida Allah, sedangkan hadiah diberikan untuk memuliakan atau mengapresiasi seseorang."
+      },
+      {
+        id: 37,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Pengertian dan Perbedaan Hadiah",
+        q: "Ayah membelikan sepeda baru untuk Fatimah karena ia berhasil meraih juara pertama lomba tahfiz. Pemberian ayah tersebut termasuk ....",
+        options: [
+          "Zakat mal",
+          "Hadiah",
+          "Gharimin",
+          "Kafarat"
+        ],
+        answer: 1,
+        explanation: "Pemberian orang tua atas prestasi anak merupakan bentuk hadiah sebagai ungkapan rasa bangga dan kasih sayang."
+      },
+      {
+        id: 38,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Hikmah Berbagi",
+        q: "Allah Swt. menjanjikan bahwa harta yang disedekahkan dengan ikhlas tidak akan berkurang, melainkan akan ....",
+        options: [
+          "Hilang begitu saja",
+          "Dilipatgandakan pahalanya dan diberkahi",
+          "Habis tidak bersisa",
+          "Membuat kita menjadi miskin"
+        ],
+        answer: 1,
+        explanation: "Sedekah tidak mengurangi harta, justru Allah akan menggantinya dengan keberkahan dan pahala yang berlipat ganda."
+      },
+      {
+        id: 39,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Hikmah Berbagi",
+        q: "Membiasakan diri berinfak dan bersedekah sejak kecil dapat menjauhkan diri kita dari sifat tercela, yaitu ....",
+        options: [
+          "Dermawan dan peduli",
+          "Kikir (bakhil) dan egois",
+          "Sabar dan syukur",
+          "Rendah hati"
+        ],
+        answer: 1,
+        explanation: "Berbagi melatih kepekaan sosial dan membersihkan hati dari sifat kikir (pelit) serta cinta harta berlebihan."
+      },
+      {
+        id: 40,
+        bab: 4,
+        babLabel: "Bab 4: Zakat, Infak & Sedekah",
+        topic: "Hikmah Berbagi",
+        q: "Agar sedekah dan infak yang kita keluarkan diterima oleh Allah Swt., syarat utama yang harus dijaga adalah ....",
+        options: [
+          "Niat yang ikhlas tanpa ria (pamer)",
+          "Diumumkan lewat pengeras suara",
+          "Menyebut-nyebut pemberian di depan penerima",
+          "Memberikan barang yang sudah rusak"
+        ],
+        answer: 0,
+        explanation: "Ikhlas karena Allah Swt. dan tidak menyakiti perasaan penerima adalah kunci diterimanya amal sedekah."
+      },
+
+      // ==================== BAB 5: FATHU MAKKAH & HAJI WADA' (41-60) ====================
+      {
+        id: 41,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Kisah Fathu Makkah",
+        q: "Peristiwa terbukanya atau dibebaskannya Kota Makkah oleh kaum muslimin secara damai pada tahun 8 Hijriah disebut ....",
+        options: [
+          "Perang Badar",
+          "Fathu Makkah",
+          "Perjanjian Aqabah",
+          "Isra Mikraj"
+        ],
+        answer: 1,
+        explanation: "Fathu Makkah artinya pembebasan Kota Makkah yang terjadi pada bulan Ramadan tahun 8 Hijriah."
+      },
+      {
+        id: 42,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Latar Belakang Fathu Makkah",
+        q: "Peristiwa Fathu Makkah dilatarbelakangi oleh pengkhianatan kaum kafir Quraisy terhadap isi ....",
+        options: [
+          "Piagam Madinah",
+          "Perjanjian Hudaibiyah",
+          "Perjanjian Renville",
+          "Sumpah Pemuda"
+        ],
+        answer: 1,
+        explanation: "Kaum Quraisy melanggar gencatan senjata Perjanjian Hudaibiyah dengan membantu Bani Bakr menyerang Bani Khuza'ah yang bersekutu dengan kaum muslimin."
+      },
+      {
+        id: 43,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Latar Belakang Fathu Makkah",
+        q: "Kabilah sekutu Rasulullah saw. yang diserang secara mendadak oleh Bani Bakr dengan bantuan senjata dari kafir Quraisy adalah ....",
+        options: [
+          "Bani Khuza'ah",
+          "Bani Hasyim",
+          "Bani Nadhir",
+          "Bani Umayyah"
+        ],
+        answer: 0,
+        explanation: "Bani Khuza'ah adalah kabilah yang berada dalam perlindungan perjanjian damai dengan Rasulullah saw."
+      },
+      {
+        id: 44,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Terbukanya Kota Makkah",
+        q: "Jumlah pasukan kaum muslimin yang berangkat dari Madinah menuju Makkah dalam peristiwa Fathu Makkah adalah sebanyak ....",
+        options: [
+          "313 pasukan",
+          "1.000 pasukan",
+          "10.000 pasukan",
+          "100.000 pasukan"
+        ],
+        answer: 2,
+        explanation: "Rasulullah saw. memimpin 10.000 pasukan kaum muslimin menuju Makkah dengan penuh ketertiban dan kedamaian."
+      },
+      {
+        id: 45,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Terbukanya Kota Makkah",
+        q: "Saat memasuki Kota Makkah, Rasulullah saw. berpesan agar kaum muslimin tidak memulai peperangan. Siapa pun penduduk Makkah akan aman apabila berada di ....",
+        options: [
+          "Rumah Abu Sufyan, Masjidil Haram, atau di dalam rumahnya sendiri",
+          "Puncak Gunung Uhud",
+          "Luar gerbang Kota Madinah",
+          "Pasar Ukaz"
+        ],
+        answer: 0,
+        explanation: "Rasulullah saw. memberikan jaminan keamanan bagi siapa saja yang masuk Masjidil Haram, menutup pintu rumahnya, atau masuk rumah Abu Sufyan."
+      },
+      {
+        id: 46,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Sikap Rasulullah saat Penaklukan",
+        q: "Ketika penduduk Quraisy Makkah yang dahulu memusuhi Nabi berkumpul dengan rasa takut, sikap Rasulullah saw. kepada mereka adalah ....",
+        options: [
+          "Membalas dendam atas perbuatan mereka",
+          "Memaafkan mereka dan membebaskan semuanya",
+          "Mengusir mereka keluar dari Makkah",
+          "Menghukum mereka dengan denda berat"
+        ],
+        answer: 1,
+        explanation: "Rasulullah saw. bersabda: 'Pergilah kalian, sesungguhnya kalian telah bebas.' Beliau menunjukkan sifat pemaaf yang luar biasa."
+      },
+      {
+        id: 47,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Sikap Rasulullah saat Penaklukan",
+        q: "Setelah memasuki Masjidil Haram pada peristiwa Fathu Makkah, tindakan pertama yang dilakukan Rasulullah saw. terhadap sekitar 360 berhala di sekeliling Ka'bah adalah ....",
+        options: [
+          "Membiarkannya tetap berdiri",
+          "Menghancurkan dan membersihkan seluruh berhala tersebut",
+          "Menjualnya ke negeri Syam",
+          "Memindahkannya ke dalam Ka'bah"
+        ],
+        answer: 1,
+        explanation: "Ka'bah dibersihkan dari segala bentuk kemusyrikan dan dikembalikan fungsinya sebagai tempat menyembah Allah Yang Maha Esa."
+      },
+      {
+        id: 48,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Sikap Rasulullah saat Penaklukan",
+        q: "Sahabat Rasulullah saw. yang diminta naik ke atas atap Ka'bah untuk mengumandangkan azan pertama kali setelah Fathu Makkah adalah ....",
+        options: [
+          "Bilal bin Rabah",
+          "Abu Bakar Ash-Shiddiq",
+          "Khalid bin Walid",
+          "Utsman bin Affan"
+        ],
+        answer: 0,
+        explanation: "Bilal bin Rabah mengumandangkan azan dengan suara merdu dari atas Ka'bah sebagai tanda kemenangan tauhid."
+      },
+      {
+        id: 49,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Peristiwa Haji Wada'",
+        q: "Ibadah haji terakhir yang dilaksanakan oleh Rasulullah saw. sebelum beliau wafat disebut ....",
+        options: [
+          "Haji Tamattu",
+          "Haji Wada'",
+          "Umrah Qadha",
+          "Haji Ifrad"
+        ],
+        answer: 1,
+        explanation: "Haji Wada' berarti Haji Perpisahan karena menjadi ibadah haji pertama sekaligus terakhir bagi Nabi Muhammad saw."
+      },
+      {
+        id: 50,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Peristiwa Haji Wada'",
+        q: "Peristiwa Haji Wada' dilaksanakan oleh Rasulullah saw. bersama lebih dari 100.000 kaum muslimin pada tahun ....",
+        options: [
+          "6 Hijriah",
+          "8 Hijriah",
+          "10 Hijriah",
+          "12 Hijriah"
+        ],
+        answer: 2,
+        explanation: "Haji Wada' berlangsung pada bulan Zulhijah tahun 10 Hijriah."
+      },
+      {
+        id: 51,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Isi Khutbah Haji Wada'",
+        q: "Tempat Rasulullah saw. menyampaikan khutbah Haji Wada' yang sangat bersejarah di hadapan ratusan ribu jemaah haji adalah ....",
+        options: [
+          "Gua Hira",
+          "Lembah Arafah",
+          "Bukit Shafa",
+          "Masjid Quba"
+        ],
+        answer: 1,
+        explanation: "Khutbah Haji Wada' disampaikan oleh Rasulullah saw. pada tanggal 9 Zulhijah saat wukuf di Padang Arafah."
+      },
+      {
+        id: 52,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Isi Khutbah Haji Wada'",
+        q: "Dalam khutbah Haji Wada', Rasulullah saw. berpesan bahwa umat Islam tidak akan tersesat selamanya apabila berpegang teguh pada dua pusaka, yaitu ....",
+        options: [
+          "Harta dan kekuasaan",
+          "Al-Qur'an dan Sunah (Hadis) Nabi",
+          "Pedang dan perisai",
+          "Buku sejarah dan syair"
+        ],
+        answer: 1,
+        explanation: "Rasulullah saw. meninggalkan dua pedoman hidup utama bagi umat Islam, yakni Kitabullah (Al-Qur'an) dan Sunah Rasul-Nya."
+      },
+      {
+        id: 53,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Pesan Moral Haji Wada'",
+        q: "Salah satu pesan moral penting dalam khutbah Haji Wada' mengenai hubungan sesama umat Islam adalah ....",
+        options: [
+          "Sesama muslim adalah bersaudara dan dilarang saling menyakiti",
+          "Boleh mengambil harta saudara tanpa izin",
+          "Orang Arab lebih mulia daripada selain Arab",
+          "Saling bermusuhan demi membela suku"
+        ],
+        answer: 0,
+        explanation: "Nabi menegaskan bahwa setiap muslim adalah saudara bagi muslim lainnya, sehingga haram menumpahkan darah dan merampas hartanya."
+      },
+      {
+        id: 54,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Pesan Moral Haji Wada'",
+        q: "Dalam khutbah Haji Wada', Rasulullah saw. juga mengingatkan agar setiap orang yang dititipi barang atau tugas selalu menjaga ....",
+        options: [
+          "Amanah",
+          "Kesombongan",
+          "Riba",
+          "Dendam lama"
+        ],
+        answer: 0,
+        explanation: "Menjaga dan menunaikan amanah kepada pemiliknya merupakan pesan penting Rasulullah saw. dalam khutbah perpisahannya."
+      },
+      {
+        id: 55,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Peristiwa Haji Wada'",
+        q: "Ayat Al-Qur'an yang turun saat Rasulullah saw. wukuf di Arafah pada Haji Wada' dan menjelaskan bahwa agama Islam telah disempurnakan adalah ....",
+        options: [
+          "Q.S. Al-Fatihah ayat 1",
+          "Q.S. Al-Ma'idah ayat 3",
+          "Q.S. Al-Ikhlas ayat 1",
+          "Q.S. Al-Kautsar ayat 1"
+        ],
+        answer: 1,
+        explanation: "Q.S. Al-Ma'idah ayat 3 turun pada hari Arafah: 'Pada hari ini telah Kusempurnakan untuk kamu agamamu...'"
+      },
+      {
+        id: 56,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Teladan Rasulullah",
+        q: "Sifat Rasulullah saw. yang memaafkan penduduk Makkah meskipun mereka pernah menyakiti beliau menunjukkan bahwa Nabi memiliki akhlak ....",
+        options: [
+          "Pemaaf dan penyayang",
+          "Pemarah dan pendendam",
+          "Keras hati",
+          "Acuh tak acuh"
+        ],
+        answer: 0,
+        explanation: "Rasulullah saw. adalah rahmat bagi seluruh alam (rahmatan lil 'alamin) yang mengutamakan kasih sayang dan pemaafan."
+      },
+      {
+        id: 57,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Teladan Rasulullah",
+        q: "Contoh meneladani sifat pemaaf Rasulullah saw. saat bermain bersama teman di sekolah adalah ....",
+        options: [
+          "Memaafkan teman yang tidak sengaja menjatuhkan buku kita",
+          "Membalas mendorong teman yang menabrak kita",
+          "Tidak mau berbicara dengan teman selama sebulan",
+          "Mengadu domba teman sekelas"
+        ],
+        answer: 0,
+        explanation: "Memaafkan kesalahan teman dengan lapang dada adalah bukti nyata kita meneladani akhlak mulia Nabi Muhammad saw."
+      },
+      {
+        id: 58,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Teladan Rasulullah",
+        q: "Contoh meneladani pesan Haji Wada' tentang menjaga amanah dalam kehidupan sehari-hari adalah ....",
+        options: [
+          "Menyampaikan pesan dari guru kepada orang tua dengan jujur",
+          "Menggunakan uang kas kelas untuk jajan pribadi",
+          "Menghilangkan buku yang dipinjam dari perpustakaan",
+          "Mencontek saat ulangan berlangsung"
+        ],
+        answer: 0,
+        explanation: "Menyampaikan pesan dengan jujur dan menjaga barang titipan merupakan wujud sikap amanah."
+      },
+      {
+        id: 59,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Pesan Moral Haji Wada'",
+        q: "Dalam khutbah Haji Wada', Rasulullah saw. juga berpesan agar kaum laki-laki memperlakukan kaum perempuan (ibu dan istri) dengan ....",
+        options: [
+          "Lemah lembut dan penuh kasih sayang",
+          "Kasar dan semena-mena",
+          "Mengabaikan hak-haknya",
+          "Membeda-bedakan derajatnya"
+        ],
+        answer: 0,
+        explanation: "Islam sangat memuliakan perempuan, dan Rasulullah saw. berwasiat agar umat Islam memperlakukan kaum wanita dengan baik."
+      },
+      {
+        id: 60,
+        bab: 5,
+        babLabel: "Bab 5: Fathu Makkah & Haji Wada'",
+        topic: "Hikmah Kisah",
+        q: "Hikmah terbesar yang dapat kita petik dari kisah Fathu Makkah dan Haji Wada' adalah ....",
+        options: [
+          "Kemenangan sejati diraih dengan akhlak mulia, kasih sayang, dan persaudaraan",
+          "Kekuatan senjata lebih penting daripada perdamaian",
+          "Dendam lama harus selalu dibalas ketika sudah berkuasa",
+          "Persatuan hanya dibutuhkan saat berperang saja"
+        ],
+        answer: 0,
+        explanation: "Fathu Makkah dan Haji Wada' mengajarkan bahwa akhlak mulia, sifat pemaaf, kasih sayang, dan persaudaraan adalah kunci kejayaan umat Islam."
+      }
+    ];
+
+    // =========================================================================
+    // STATE GAME
+    // =========================================================================
+    let selectedMode = 'all';
+    let playerName = '';
+    let playerClass = 'Kelas 5';
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = []; // menyimpan index pilihan user atau null
+    let coins = 0;
+    let streak = 0;
+    let isSoundOn = true;
+    let isReviewMode = false;
+
+    // =========================================================================
+    // WEB AUDIO API (EFEK SUARA TANPA URL EKSTERNAL)
+    // =========================================================================
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!isSoundOn) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'correct') {
+          // Nada koin emas ceria
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(587.33, now); // D5
+          osc.frequency.setValueAtTime(880, now + 0.1); // A5
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          // Nada lembut saat salah
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'win') {
+          // Fanfare kemenangan
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.12);
+            g.gain.setValueAtTime(0.2, now + idx * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.35);
+            o.start(now + idx * 0.12);
+            o.stop(now + idx * 0.12 + 0.35);
+          });
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir audio otomatis
+      }
+    }
+
+    function toggleSound() {
+      isSoundOn = !isSoundOn;
+      document.getElementById('sound-icon').textContent = isSoundOn ? '🔊' : '🔇';
+      if (isSoundOn) playSound('click');
+    }
+
+    // =========================================================================
+    // NAVIGASI MODAL & PILIHAN MODE
+    // =========================================================================
+    function toggleInfoModal(show) {
+      playSound('click');
+      const modal = document.getElementById('info-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function selectMode(mode) {
+      playSound('click');
+      selectedMode = mode;
+      const buttons = document.querySelectorAll('.mode-btn');
+      buttons.forEach(btn => {
+        if (btn.dataset.mode === mode) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-amber-500', 'bg-amber-100/90', 'shadow-sm');
+        } else {
+          btn.classList.remove('border-amber-500', 'bg-amber-100/90', 'shadow-sm');
+          btn.classList.add('border-slate-200', 'bg-white');
+        }
+      });
+    }
+
+    // =========================================================================
+    // LOGIKA MEMULAI GAME
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startGame() {
+      const nameInput = document.getElementById('player-name').value.trim();
+      const classInput = document.getElementById('player-class').value.trim();
+      const warningEl = document.getElementById('name-warning');
+
+      if (!nameInput) {
+        warningEl.classList.remove('hidden');
+        document.getElementById('player-name').focus();
+        playSound('wrong');
+        return;
+      }
+
+      warningEl.classList.add('hidden');
+      playSound('click');
+
+      playerName = nameInput;
+      playerClass = classInput || 'Kelas 5';
+      isReviewMode = false;
+
+      // Filter soal sesuai mode
+      if (selectedMode === 'all') {
+        activeQuestions = [...ALL_QUESTIONS];
+      } else if (selectedMode === 'bab3') {
+        activeQuestions = ALL_QUESTIONS.filter(q => q.bab === 3);
+      } else if (selectedMode === 'bab4') {
+        activeQuestions = ALL_QUESTIONS.filter(q => q.bab === 4);
+      } else if (selectedMode === 'bab5') {
+        activeQuestions = ALL_QUESTIONS.filter(q => q.bab === 5);
+      } else if (selectedMode === 'quick') {
+        activeQuestions = shuffleArray(ALL_QUESTIONS).slice(0, 20);
+      }
+
+      currentIndex = 0;
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      coins = 0;
+      streak = 0;
+
+      // Update HUD
+      document.getElementById('hud-player-name').textContent = `${playerName} (${playerClass})`;
+      updateStatsHUD();
+      buildNavGrid();
+
+      // Transisi layar
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // RENDER SOAL & INTERAKSI JAWABAN
+    // =========================================================================
+    function renderQuestion() {
+      const qData = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const answeredIndex = userAnswers[currentIndex];
+
+      // Update Badge & Peta
+      document.getElementById('hud-bab-badge').textContent = qData.babLabel;
+      document.getElementById('hud-progress-text').textContent = `${currentIndex + 1}/${total}`;
+      document.getElementById('q-number-pill').textContent = `Soal #${currentIndex + 1} dari ${total}`;
+      document.getElementById('q-topic-pill').textContent = qData.topic;
+
+      const pct = Math.round(((currentIndex + 1) / total) * 100);
+      document.getElementById('progress-percent').textContent = `Perjalanan: ${pct}%`;
+      document.getElementById('journey-bar').style.width = `${pct}%`;
+
+      // Animasi kartu soal
+      const card = document.getElementById('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      // Teks Soal
+      document.getElementById('question-text').textContent = qData.q;
+
+      // Render Opsi A, B, C, D
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      qData.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white flex items-center gap-3.5 font-bold text-slate-700 text-sm sm:text-base cursor-pointer';
+
+        let badgeClass = 'bg-amber-100 text-amber-800 border-amber-300';
+        let statusIcon = '';
+
+        if (answeredIndex !== null) {
+          btn.disabled = true;
+          btn.classList.remove('cursor-pointer');
+
+          if (idx === qData.answer) {
+            btn.classList.remove('border-slate-200', 'bg-white');
+            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+            badgeClass = 'bg-emerald-500 text-white border-emerald-600';
+            statusIcon = '<span class="ml-auto text-xl">✅</span>';
+          } else if (idx === answeredIndex && answeredIndex !== qData.answer) {
+            btn.classList.remove('border-slate-200', 'bg-white');
+            btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+            badgeClass = 'bg-rose-500 text-white border-rose-600';
+            statusIcon = '<span class="ml-auto text-xl">❌</span>';
+          } else {
+            btn.classList.add('opacity-65');
+          }
+        } else {
+          btn.onclick = () => selectAnswer(idx);
+        }
+
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl border-2 ${badgeClass} font-display font-bold flex items-center justify-center shrink-0 text-base">
+            ${letters[idx]}
+          </span>
+          <span class="flex-1 leading-snug">${optText}</span>
+          ${statusIcon}
+        `;
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Tampilkan atau sembunyikan kotak pembahasan
+      const feedbackBox = document.getElementById('feedback-box');
+      const nextBtn = document.getElementById('next-btn');
+      const nextBtnText = document.getElementById('next-btn-text');
+
+      if (answeredIndex !== null) {
+        const isCorrect = answeredIndex === qData.answer;
+        feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+
+        if (isCorrect) {
+          feedbackBox.classList.add('bg-emerald-50', 'border-emerald-400');
+          document.getElementById('feedback-avatar').textContent = '👑🍍';
+          document.getElementById('feedback-title').textContent = 'Masya Allah, Jawabanmu Benar! (+100 Koin)';
+          document.getElementById('feedback-title').className = 'font-display font-bold text-base sm:text-lg mb-1 text-emerald-800';
+        } else {
+          feedbackBox.classList.add('bg-rose-50', 'border-rose-400');
+          document.getElementById('feedback-avatar').textContent = '🛡️🍍';
+          document.getElementById('feedback-title').textContent = `Kurang Tepat! Jawaban benar: ${letters[qData.answer]}`;
+          document.getElementById('feedback-title').className = 'font-display font-bold text-base sm:text-lg mb-1 text-rose-800';
+        }
+
+        document.getElementById('feedback-explanation').textContent = qData.explanation;
+
+        nextBtn.classList.remove('hidden');
+        nextBtn.classList.add('inline-flex');
+        if (currentIndex === total - 1) {
+          nextBtnText.textContent = isReviewMode ? 'Kembali ke Piagam' : 'Lihat Hasil & Piagam';
+        } else {
+          nextBtnText.textContent = 'Soal Berikutnya';
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        nextBtn.classList.remove('inline-flex');
+      }
+
+      // Tombol Sebelumnya
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+
+      updateNavGridHighlight();
+    }
+
+    function selectAnswer(chosenIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+
+      const qData = activeQuestions[currentIndex];
+      userAnswers[currentIndex] = chosenIdx;
+      const isCorrect = chosenIdx === qData.answer;
+
+      if (isCorrect) {
+        streak++;
+        const bonus = streak >= 3 ? 25 : 0;
+        coins += (100 + bonus);
+        playSound('correct');
+      } else {
+        streak = 0;
+        playSound('wrong');
+        const card = document.getElementById('question-card');
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+      }
+
+      updateStatsHUD();
+      renderQuestion();
+    }
+
+    function updateStatsHUD() {
+      document.getElementById('hud-coins').textContent = coins;
+      const streakBadge = document.getElementById('streak-badge');
+      if (streak >= 2) {
+        streakBadge.classList.remove('hidden');
+        streakBadge.classList.add('flex');
+        document.getElementById('streak-count').textContent = `${streak}x Beruntun!`;
+      } else {
+        streakBadge.classList.add('hidden');
+        streakBadge.classList.remove('flex');
+      }
+    }
+
+    function nextQuestion() {
+      playSound('click');
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        playSound('click');
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    // =========================================================================
+    // NAVIGASI CEPAT PETA NOMOR SOAL
+    // =========================================================================
+    function toggleNavGrid() {
+      playSound('click');
+      const panel = document.getElementById('nav-grid-panel');
+      panel.classList.toggle('hidden');
+      updateNavGridHighlight();
+    }
+
+    function buildNavGrid() {
+      const container = document.getElementById('question-grid-buttons');
+      container.innerHTML = '';
+      activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        btn.className = 'nav-num-btn h-8 rounded-lg font-display font-bold text-xs border transition cursor-pointer';
+        btn.onclick = () => {
+          playSound('click');
+          currentIndex = idx;
+          renderQuestion();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function updateNavGridHighlight() {
+      const btns = document.querySelectorAll('.nav-num-btn');
+      btns.forEach((btn, idx) => {
+        const ans = userAnswers[idx];
+        const q = activeQuestions[idx];
+        btn.className = 'nav-num-btn h-8 rounded-lg font-display font-bold text-xs border transition cursor-pointer ';
+
+        if (idx === currentIndex) {
+          btn.className += 'bg-amber-400 border-amber-600 text-amber-950 ring-2 ring-amber-300';
+        } else if (ans === null) {
+          btn.className += 'bg-slate-100 border-slate-300 text-slate-600 hover:bg-amber-100';
+        } else if (ans === q.answer) {
+          btn.className += 'bg-emerald-500 border-emerald-600 text-white';
+        } else {
+          btn.className += 'bg-rose-500 border-rose-600 text-white';
+        }
+      });
+    }
+
+    // =========================================================================
+    // HALAMAN HASIL & SERTIFIKAT KERAJAAN NANAS
+    // =========================================================================
+    function showResults() {
+      playSound('win');
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('nav-grid-panel').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      const total = activeQuestions.length;
+      let correctCount = 0;
+
+      // Hitung per Bab
+      const statsPerBab = {
+        3: { label: "Bab 3: Saling Menghargai & Khalifah", total: 0, correct: 0 },
+        4: { label: "Bab 4: Zakat, Infak, Sedekah & Hadiah", total: 0, correct: 0 },
+        5: { label: "Bab 5: Fathu Makkah & Haji Wada'", total: 0, correct: 0 }
+      };
+
+      activeQuestions.forEach((q, idx) => {
+        statsPerBab[q.bab].total++;
+        if (userAnswers[idx] === q.answer) {
+          correctCount++;
+          statsPerBab[q.bab].correct++;
+        }
+      });
+
+      const wrongCount = total - correctCount;
+      const finalScore = Math.round((correctCount / total) * 100);
+
+      // Tentukan Gelar Kerajaan
+      let royalTitle = "🌱 Pelajar Ceria Kerajaan Nanas";
+      if (finalScore >= 90) {
+        royalTitle = "👑 Ksatria Agung Kerajaan Nanas";
+      } else if (finalScore >= 75) {
+        royalTitle = "🛡️ Panglima Bijak Kerajaan Nanas";
+      } else if (finalScore >= 60) {
+        royalTitle = "⚔️ Pengawal Setia Kerajaan Nanas";
+      }
+
+      document.getElementById('cert-name').textContent = playerName;
+      document.getElementById('cert-class').textContent = playerClass;
+      document.getElementById('cert-title').textContent = royalTitle;
+      document.getElementById('res-score').textContent = finalScore;
+      document.getElementById('res-coins').textContent = coins;
+      document.getElementById('res-correct').textContent = correctCount;
+      document.getElementById('res-wrong').textContent = wrongCount;
+
+      // Render Rincian per Bab
+      const breakdownEl = document.getElementById('bab-breakdown');
+      breakdownEl.innerHTML = '';
+
+      [3, 4, 5].forEach(babNum => {
+        const info = statsPerBab[babNum];
+        if (info.total > 0) {
+          const pct = Math.round((info.correct / info.total) * 100);
+          const barColor = pct >= 80 ? 'bg-emerald-500' : (pct >= 60 ? 'bg-amber-400' : 'bg-rose-400');
+          const row = document.createElement('div');
+          row.innerHTML = `
+            <div class="flex justify-between font-bold text-slate-700 mb-1">
+              <span>${info.label}</span>
+              <span class="text-emerald-700">${info.correct}/${info.total} Benar (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+            </div>
+          `;
+          breakdownEl.appendChild(row);
+        }
+      });
+
+      if (finalScore >= 60) {
+        launchConfetti();
+      }
+    }
+
+    function reviewQuiz() {
+      playSound('click');
+      isReviewMode = true;
+      currentIndex = 0;
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function resetToHome() {
+      playSound('click');
+      isReviewMode = false;
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // EFEK CONFETTI KEMENANGAN
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FACC15', '#22C55E', '#38BDF8', '#FB7185', '#F59E0B', '#A855F7'];
+      const particles = [];
+
+      for (let i = 0; i < 110; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3 + 2,
+          speedX: Math.random() * 2 - 1,
+          angle: Math.random() * 360,
+          spin: Math.random() * 6 - 3
+        });
+      }
+
+      let frame = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        frame++;
+        if (frame < 180) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      animateConfetti();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+  </script>
+</body>
+</html>
